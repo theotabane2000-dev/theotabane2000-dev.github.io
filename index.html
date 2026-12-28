@@ -247,10 +247,22 @@
         <strong>Important:</strong> Store the exact manufacturer, product range, colour base, and finish. The base is the key reference for matching.
       </div>
 
-      <h3 class="font-semibold text-lg mb-3 text-primary">Plascon (common codes)</h3>
+      
+      <div class="bg-white rounded-lg shadow p-4 mb-8">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="text-xs font-semibold text-gray-500 w-14">Brand</span>
+          <div id="filter-brand" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-gray-500 w-14">Finish</span>
+          <div id="filter-finish" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <h3 id="plascon-heading" class="font-semibold text-lg mb-3 text-primary">Plascon (common codes)</h3>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-8" id="plascon-swatches"></div>
 
-      <h3 class="font-semibold text-lg mb-3 text-primary">Dulux (popular shades)</h3>
+      <h3 id="dulux-heading" class="font-semibold text-lg mb-3 text-primary">Dulux (popular shades)</h3>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-8" id="dulux-swatches"></div>
 
       <div class="bg-white rounded-lg shadow p-6">
@@ -621,8 +633,33 @@
       showToast('Colour record saved — you can find it anytime!');
     }
 
+    const SWATCH_FINISHES = {
+      'Soft Cream':'Satin','North Beach':'Matt','Caribbean Sea':'Eggshell','Aqua Pura':'Matt',
+      'Moth Mist':'Matt','Cape Fynbos':'Matt','Kalahari':'Matt','Dune 4':'Matt',
+      'Pepper Bark':'Matt','Mint Whisper':'Satin','Golden Straw':'Eggshell','Storm Cloud':'Matt',
+      'Terracotta Pot':'Matt','Ivory Lace':'Satin',
+      'Egyptian Cotton':'Matt','Polished Pebble':'Matt','Sweet Embrace™':'Matt','Free Groove™':'Matt',
+      'Soulful Sage™':'Matt','Metro Beige':'Satin','Cape Fog':'Matt','Urban View':'Satin',
+      'Vanilla Dream':'Satin','Cottage Green':'Matt','Blush Cheek':'Satin','Midnight Teal':'Gloss',
+      'Warm Pewter':'Matt','Crisp Linen':'Satin'
+    };
+    window.libFilter = { brand: 'All', finish: 'All' };
+    function renderFilterChips() {
+      const mk = (opts, key) => opts.map(v =>
+        `<button type="button" onclick="setFilter('${key}','${v}')" class="rounded-full px-3 py-1 text-xs font-medium border ${window.libFilter[key]===v ? 'bg-accent text-white border-accent' : 'border-gray-300 text-gray-600'}">${v}</button>`).join('');
+      document.getElementById('filter-brand').innerHTML = mk(['All','Plascon','Dulux'], 'brand');
+      document.getElementById('filter-finish').innerHTML = mk(['All','Matt','Satin','Gloss','Eggshell'], 'finish');
+    }
+    function setFilter(key, val) { window.libFilter[key] = val; renderFilterChips(); renderLibrary(); }
+
     function renderLibrary() {
+      if (document.getElementById('filter-brand')) renderFilterChips();
       const q = (document.getElementById('library-search')?.value || '').toLowerCase().trim();
+      const f = window.libFilter;
+      const brandHide = b => (f.brand !== 'All' && f.brand !== b);
+      document.getElementById('plascon-heading').style.display = brandHide('Plascon') ? 'none' : '';
+      document.getElementById('dulux-heading').style.display = brandHide('Dulux') ? 'none' : '';
+      const finishOk = c => f.finish === 'All' || SWATCH_FINISHES[c.name] === f.finish;
       const plascon = [
         { name: 'Soft Cream', code: 'Y9-A-2', hex: '#F5E6C8', product: 'Cashmere / Inspired' },
         { name: 'North Beach', code: 'B4-B1-1', hex: '#A8C5D1', product: 'Inspired' },
@@ -638,7 +675,7 @@
         { name: 'Storm Cloud', code: '—', hex: '#7C8A99', product: 'Double Velvet' },
         { name: 'Terracotta Pot', code: '—', hex: '#C1683F', product: 'Micatex' },
         { name: 'Ivory Lace', code: '—', hex: '#F4EFE6', product: 'Cashmere' }
-      ].filter(c => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q));
+      ].filter(c => finishOk(c) && (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)));
       const dulux = [
         { name: 'Egyptian Cotton', code: '40YY 65/061', hex: '#D7CBB5', product: 'Weathershield / Easycare' },
         { name: 'Polished Pebble', code: '00NN 62/000', hex: '#D3D3D2', product: 'Neutrals' },
@@ -654,7 +691,7 @@
         { name: 'Midnight Teal', code: '—', hex: '#1F4E5F', product: 'Weathershield' },
         { name: 'Warm Pewter', code: '—', hex: '#8B8578', product: 'Easycare' },
         { name: 'Crisp Linen', code: '—', hex: '#EFE9DC', product: 'Silk Touch' }
-      ].filter(c => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q));
+      ].filter(c => finishOk(c) && (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)));
 
       document.getElementById('plascon-swatches').innerHTML = plascon.length
         ? plascon.map(c => `
@@ -664,6 +701,7 @@
             <div class="font-semibold">${escapeHtml(c.name)}</div>
             <div class="text-accent text-xs">${escapeHtml(c.code)}</div>
             <div class="text-gray-500 text-xs mt-1">${escapeHtml(c.product)}</div>
+            <div class="mt-1 text-xs font-medium text-primary">${SWATCH_FINISHES[c.name] || ''}</div>
           </div>
         </div>`).join('')
         : '<p class="text-gray-400 col-span-full text-sm">No Plascon colours match your search.</p>';
@@ -676,6 +714,7 @@
             <div class="font-semibold">${escapeHtml(c.name)}</div>
             <div class="text-accent text-xs">${escapeHtml(c.code)}</div>
             <div class="text-gray-500 text-xs mt-1">${escapeHtml(c.product)}</div>
+            <div class="mt-1 text-xs font-medium text-primary">${SWATCH_FINISHES[c.name] || ''}</div>
           </div>
         </div>`).join('')
         : '<p class="text-gray-400 col-span-full text-sm">No Dulux colours match your search.</p>';
