@@ -646,7 +646,7 @@
     window.libFilter = { brand: 'All', finish: 'All' };
     function renderFilterChips() {
       const mk = (opts, key) => opts.map(v =>
-        `<button type="button" onclick="setFilter('${key}','${v}')" class="rounded-full px-3 py-1 text-xs font-medium border ${window.libFilter[key]===v ? 'bg-accent text-white border-accent' : 'border-gray-300 text-gray-600'}">${v}</button>`).join('');
+        `<button type="button" onclick="setFilter('${key}','${v}')" class="rounded-full px-3 py-1 text-xs font-medium border" style="background:${window.libFilter[key]===v ? '#0d9488' : '#ffffff'};color:${window.libFilter[key]===v ? '#ffffff' : '#4b5563'};border-color:${window.libFilter[key]===v ? '#0d9488' : '#d1d5db'};">${v}</button>`).join('');
       document.getElementById('filter-brand').innerHTML = mk(['All','Plascon','Dulux'], 'brand');
       document.getElementById('filter-finish').innerHTML = mk(['All','Matt','Satin','Gloss','Eggshell'], 'finish');
     }
