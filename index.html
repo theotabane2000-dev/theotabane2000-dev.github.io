@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="PaintVault - Never lose a colour specification again. Digital record-keeping for professional painters and contractors in Botswana. Store customers, projects, invoices, and paint formulas in one searchable place.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data:; connect-src 'self'; font-src 'self';">
@@ -245,7 +246,7 @@
 
       <p class="text-xs text-gray-500 mb-4">Colour names and codes for swatches marked <em>plascon.co.za</em> / <em>dulux.co.za</em> are sourced from the manufacturers’ published South African palettes. Hex values are screen approximations.</p>
       <div class="bg-amber-50 border-l-4 border-amber-500 p-4 mb-6 text-sm">
-        <strong>Important:</strong> Store the exact manufacturer, product range, colour base, and finish. The base is the key reference for matching.
+        <strong>Note:</strong> PaintVault is an independent record-keeping tool, not affiliated with, endorsed by or connected to Plascon (Kansai Plascon) or Dulux (AkzoNobel). All brand names and colour codes are used solely to identify paint products and remain trademarks of their respective owners. <strong>Store the exact manufacturer, product range, colour base, and finish. The base is the key reference for matching.
       </div>
 
       
@@ -454,7 +455,7 @@
 
     function login(e) {
       e.preventDefault();
-      currentUser = document.getElementById('login-email').value;
+      currentUser = document.getElementById('login-email').value.trim().slice(0, 60);
       localStorage.setItem('pv_user', currentUser);
       document.getElementById('page-login').classList.add('hidden');
       showPage('dashboard');
@@ -639,8 +640,8 @@
       'Moth Mist':'Matt','Cape Fynbos':'Matt','Kalahari':'Matt','Dune 4':'Matt',
       'Pepper Bark':'Matt','Mint Whisper':'Satin','Golden Straw':'Eggshell','Storm Cloud':'Matt',
       'Terracotta Pot':'Matt','Ivory Lace':'Satin',
-      'Egyptian Cotton':'Matt','Polished Pebble':'Matt','Sweet Embrace™':'Matt','Free Groove™':'Matt',
-      'Soulful Sage™':'Matt','Metro Beige':'Satin','Cape Fog':'Matt','Urban View':'Satin',
+      'Egyptian Cotton':'Matt','Polished Pebble':'Matt','Sweet Embrace':'Matt','Free Groove':'Matt',
+      'Soulful Sage':'Matt','Metro Beige':'Satin','Cape Fog':'Matt','Urban View':'Satin',
       'Vanilla Dream':'Satin','Cottage Green':'Matt','Blush Cheek':'Satin','Midnight Teal':'Gloss',
       'Warm Pewter':'Matt','Crisp Linen':'Satin',
       'Whispering Wheat':'Matt','Olive Grove':'Matt','Blush Rose':'Eggshell','Cerulean Sky':'Matt',
@@ -708,9 +709,9 @@
       const dulux = [
         { name: 'Egyptian Cotton', code: '40YY 65/061', hex: '#D7CBB5', product: 'Weathershield / Easycare' },
         { name: 'Polished Pebble', code: '00NN 62/000', hex: '#D3D3D2', product: 'Neutrals' },
-        { name: 'Sweet Embrace™', code: 'COTY 2024', hex: '#E8D5C4', product: 'Colour of the Year' },
-        { name: 'Free Groove™', code: 'COTY 2026', hex: '#024A7F', product: 'Colour of the Year' },
-        { name: 'Soulful Sage™', code: '12GY 39/101', hex: '#8FA98A', product: 'COTY 2027' },
+        { name: 'Sweet Embrace', code: '—', hex: '#E8D5C4', product: 'Trend shade' },
+        { name: 'Free Groove', code: '—', hex: '#024A7F', product: 'Trend shade' },
+        { name: 'Soulful Sage', code: '12GY 39/101', hex: '#8FA98A', product: '—' },
         { name: 'Metro Beige', code: '—', hex: '#C8BFA8', product: 'Acrylic PVA' },
         { name: 'Cape Fog', code: '—', hex: '#B8C0C4', product: 'Acrylic PVA' },
         { name: 'Urban View', code: '—', hex: '#6B7B8A', product: 'Acrylic PVA' },
