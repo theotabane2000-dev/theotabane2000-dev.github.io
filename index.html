@@ -243,6 +243,7 @@
       
       <input type="search" id="library-search" oninput="renderLibrary()" placeholder="Search colours by name or code (e.g. Soft Cream, Y9-A-2, Free Groove)..." class="w-full border rounded-lg px-4 py-3 mb-6 focus:outline-none focus:ring-2 focus:ring-accent">
 
+      <p class="text-xs text-gray-500 mb-4">Colour names and codes for swatches marked <em>plascon.co.za</em> / <em>dulux.co.za</em> are sourced from the manufacturers’ published South African palettes. Hex values are screen approximations.</p>
       <div class="bg-amber-50 border-l-4 border-amber-500 p-4 mb-6 text-sm">
         <strong>Important:</strong> Store the exact manufacturer, product range, colour base, and finish. The base is the key reference for matching.
       </div>
@@ -647,7 +648,11 @@
       'Dusty Lilac':'Eggshell','Sandy Neutra':'Matt',
       'Calm Dawn':'Matt','Indigo Night':'Matt','Honey Glaze':'Satin','Silver Whisper':'Matt',
       'Rose Quarry':'Matt','Emerald Tile':'Satin','Pink Ground':'Matt','Teal Tension':'Matt',
-      'Muted Barley':'Satin','Graphite Grey':'Matt'
+      'Muted Barley':'Satin','Graphite Grey':'Matt',
+      'Sandstone Skin':'Matt','Terra Nova':'Eggshell','Smoke Bush':'Matt','Sea Adventure':'Satin',
+      'Karoo Dawn':'Matt','Lagoon Mirror':'Satin','Mandarin Tusk':'Eggshell','Phantom Ship':'Matt',
+      'Summer Drift':'Matt','China Rain':'Matt','Foliage':'Matt','Western Cactus':'Matt',
+      'Pebble Shore':'Matt','Perfectly Taupe':'Matt','Misty Mountain':'Matt','Thimble Case':'Matt'
     };
     window.libFilter = { brand: 'All', finish: 'All' };
     function renderFilterChips() {
@@ -690,7 +695,15 @@
         { name: 'Powder Blush', code: '—', hex: '#EED5D2', product: 'Cashmere' },
         { name: 'Forest Fern', code: 'G3-A1-4', hex: '#4A6B53', product: 'Double Velvet' },
         { name: 'Dusty Lilac', code: '—', hex: '#B4A0C0', product: 'Cashmere' },
-        { name: 'Sandy Neutra', code: 'Y5-C2-6', hex: '#D9C7A7', product: 'Micatex' }
+        { name: 'Sandy Neutra', code: 'Y5-C2-6', hex: '#D9C7A7', product: 'Micatex' },
+        { name: 'Sandstone Skin', code: 'O7-A1-4', hex: '#D8C49A', product: 'plascon.co.za' },
+        { name: 'Terra Nova', code: 'R6-D1-2', hex: '#C26B50', product: 'plascon.co.za' },
+        { name: 'Smoke Bush', code: 'P4-E2-3', hex: '#A9868C', product: 'plascon.co.za' },
+        { name: 'Sea Adventure', code: 'B3-D1-1', hex: '#3E7C9B', product: 'plascon.co.za' },
+        { name: 'Karoo Dawn', code: 'BBO303', hex: '#D9B98A', product: 'plascon.co.za' },
+        { name: 'Lagoon Mirror', code: 'G2-A1-1', hex: '#8FBFB4', product: 'plascon.co.za' },
+        { name: 'Mandarin Tusk', code: 'O3-A1-3', hex: '#E08E45', product: 'plascon.co.za' },
+        { name: 'Phantom Ship', code: 'N3-E2-1', hex: '#5E6B73', product: 'plascon.co.za' }
       ].filter(c => finishOk(c) && (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)));
       const dulux = [
         { name: 'Egyptian Cotton', code: '40YY 65/061', hex: '#D7CBB5', product: 'Weathershield / Easycare' },
@@ -716,7 +729,15 @@
         { name: 'Pink Ground', code: '—', hex: '#EFD5CE', product: 'Easycare' },
         { name: 'Teal Tension', code: '—', hex: '#17777A', product: 'Weathershield' },
         { name: 'Muted Barley', code: '—', hex: '#D6C9A3', product: 'Silk Touch' },
-        { name: 'Graphite Grey', code: '—', hex: '#4A4E54', product: 'Easycare' }
+        { name: 'Graphite Grey', code: '—', hex: '#4A4E54', product: 'Easycare' },
+        { name: 'Summer Drift', code: '48YY 80/346', hex: '#F2D8A7', product: 'dulux.co.za' },
+        { name: 'China Rain', code: '30GY 73/053', hex: '#C5D6B8', product: 'dulux.co.za' },
+        { name: 'Foliage', code: '30GY 50/195', hex: '#6E9F63', product: 'dulux.co.za' },
+        { name: 'Western Cactus', code: '50GY 13/306', hex: '#4E7A4E', product: 'dulux.co.za' },
+        { name: 'Pebble Shore', code: '50YY 63/041', hex: '#D3CDBF', product: 'dulux.co.za' },
+        { name: 'Perfectly Taupe', code: '60YR 54/028', hex: '#B7A99A', product: 'dulux.co.za' },
+        { name: 'Misty Mountain', code: '30YY 46/036', hex: '#B5BDB1', product: 'dulux.co.za' },
+        { name: 'Thimble Case', code: '30YY 68/024', hex: '#E3E1D9', product: 'dulux.co.za' }
       ].filter(c => finishOk(c) && (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)));
 
       document.getElementById('plascon-swatches').innerHTML = plascon.length
