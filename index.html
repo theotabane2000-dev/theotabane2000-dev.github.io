@@ -641,7 +641,13 @@
       'Egyptian Cotton':'Matt','Polished Pebble':'Matt','Sweet Embrace™':'Matt','Free Groove™':'Matt',
       'Soulful Sage™':'Matt','Metro Beige':'Satin','Cape Fog':'Matt','Urban View':'Satin',
       'Vanilla Dream':'Satin','Cottage Green':'Matt','Blush Cheek':'Satin','Midnight Teal':'Gloss',
-      'Warm Pewter':'Matt','Crisp Linen':'Satin'
+      'Warm Pewter':'Matt','Crisp Linen':'Satin',
+      'Whispering Wheat':'Matt','Olive Grove':'Matt','Blush Rose':'Eggshell','Cerulean Sky':'Matt',
+      'Charcoal Slate':'Matt','Sunset Ochre':'Eggshell','Powder Blush':'Satin','Forest Fern':'Matt',
+      'Dusty Lilac':'Eggshell','Sandy Neutra':'Matt',
+      'Calm Dawn':'Matt','Indigo Night':'Matt','Honey Glaze':'Satin','Silver Whisper':'Matt',
+      'Rose Quarry':'Matt','Emerald Tile':'Satin','Pink Ground':'Matt','Teal Tension':'Matt',
+      'Muted Barley':'Satin','Graphite Grey':'Matt'
     };
     window.libFilter = { brand: 'All', finish: 'All' };
     function renderFilterChips() {
@@ -674,7 +680,17 @@
         { name: 'Golden Straw', code: '—', hex: '#E3C888', product: 'Inspired' },
         { name: 'Storm Cloud', code: '—', hex: '#7C8A99', product: 'Double Velvet' },
         { name: 'Terracotta Pot', code: '—', hex: '#C1683F', product: 'Micatex' },
-        { name: 'Ivory Lace', code: '—', hex: '#F4EFE6', product: 'Cashmere' }
+        { name: 'Ivory Lace', code: '—', hex: '#F4EFE6', product: 'Cashmere' },
+        { name: 'Whispering Wheat', code: 'Y7-B2-1', hex: '#E7D9B9', product: 'Cashmere' },
+        { name: 'Olive Grove', code: '—', hex: '#7A8450', product: 'Double Velvet' },
+        { name: 'Blush Rose', code: 'R2-B1-5', hex: '#E5B4A5', product: 'Inspired' },
+        { name: 'Cerulean Sky', code: '—', hex: '#6FA8DC', product: 'Double Velvet' },
+        { name: 'Charcoal Slate', code: '—', hex: '#3E3E42', product: 'Double Velvet' },
+        { name: 'Sunset Ochre', code: 'O4-C1-2', hex: '#D98E4A', product: 'Inspired' },
+        { name: 'Powder Blush', code: '—', hex: '#EED5D2', product: 'Cashmere' },
+        { name: 'Forest Fern', code: 'G3-A1-4', hex: '#4A6B53', product: 'Double Velvet' },
+        { name: 'Dusty Lilac', code: '—', hex: '#B4A0C0', product: 'Cashmere' },
+        { name: 'Sandy Neutra', code: 'Y5-C2-6', hex: '#D9C7A7', product: 'Micatex' }
       ].filter(c => finishOk(c) && (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)));
       const dulux = [
         { name: 'Egyptian Cotton', code: '40YY 65/061', hex: '#D7CBB5', product: 'Weathershield / Easycare' },
@@ -690,7 +706,17 @@
         { name: 'Blush Cheek', code: '—', hex: '#E8C4B8', product: 'Silk Touch' },
         { name: 'Midnight Teal', code: '—', hex: '#1F4E5F', product: 'Weathershield' },
         { name: 'Warm Pewter', code: '—', hex: '#8B8578', product: 'Easycare' },
-        { name: 'Crisp Linen', code: '—', hex: '#EFE9DC', product: 'Silk Touch' }
+        { name: 'Crisp Linen', code: '—', hex: '#EFE9DC', product: 'Silk Touch' },
+        { name: 'Calm Dawn', code: '—', hex: '#F1E3D0', product: 'Easycare' },
+        { name: 'Indigo Night', code: '—', hex: '#2B3A67', product: 'Weathershield' },
+        { name: 'Honey Glaze', code: '—', hex: '#E0A94F', product: 'Silk Touch' },
+        { name: 'Silver Whisper', code: '—', hex: '#C9CFD4', product: 'Easycare' },
+        { name: 'Rose Quarry', code: '—', hex: '#B98B82', product: 'Easycare' },
+        { name: 'Emerald Tile', code: '—', hex: '#2F7E6D', product: 'Silk Touch' },
+        { name: 'Pink Ground', code: '—', hex: '#EFD5CE', product: 'Easycare' },
+        { name: 'Teal Tension', code: '—', hex: '#17777A', product: 'Weathershield' },
+        { name: 'Muted Barley', code: '—', hex: '#D6C9A3', product: 'Silk Touch' },
+        { name: 'Graphite Grey', code: '—', hex: '#4A4E54', product: 'Easycare' }
       ].filter(c => finishOk(c) && (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)));
 
       document.getElementById('plascon-swatches').innerHTML = plascon.length
