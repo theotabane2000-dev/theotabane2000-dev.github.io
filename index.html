@@ -5,9 +5,12 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="PaintVault - Never lose a colour specification again. Digital record-keeping for professional painters and contractors in Botswana. Store customers, projects, invoices, and paint formulas in one searchable place.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data:; connect-src 'self'; font-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com; img-src 'self' data:; connect-src 'self'; font-src 'self' https://fonts.gstatic.com;">
   <meta name="theme-color" content="#1e3a5f">
   <title>PaintVault | Never Lose a Colour Specification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -15,9 +18,9 @@
       theme: {
         extend: {
           colors: {
-            primary: '#1e3a5f',
-            accent: '#0d9488',
-            light: '#f8fafc'
+            primary: '#16181d',
+            accent: '#175e54',
+            light: '#f7f6f4'
           }
         }
       }
@@ -38,7 +41,7 @@
       btn.id = 'backTop';
       btn.setAttribute('aria-label', 'Back to top');
       btn.innerHTML = '\u2191';
-      btn.style.cssText = 'position:fixed;bottom:80px;right:20px;z-index:60;width:44px;height:44px;border-radius:50%;background:#0d9488;color:#fff;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;';
+      btn.style.cssText = 'position:fixed;bottom:80px;right:20px;z-index:60;width:44px;height:44px;border-radius:50%;background:#175e54;color:#fff;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;';
       btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
       document.body.appendChild(btn);
       window.addEventListener('scroll', () => {
@@ -55,6 +58,28 @@
     .fade-in { animation: fadeIn 0.3s ease-in; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     .toast { position: fixed; bottom: 20px; right: 20px; z-index: 9999; max-width: 90vw; }
+
+    /* ---------- premium minimal design layer ---------- */
+    body { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif !important;
+           background:#f7f6f4 !important; color:#16181d !important;
+           -webkit-font-smoothing:antialiased; letter-spacing:-0.011em; }
+    h1, h2 { font-family:'Fraunces',Georgia,serif; letter-spacing:-0.02em; font-weight:600 !important; }
+    .bg-white { background:#fff !important; border:1px solid rgba(22,24,29,.08) !important;
+                box-shadow:0 1px 2px rgba(22,24,29,.04) !important; border-radius:16px !important; }
+    .cursor-pointer.bg-white, .cursor-pointer .bg-white { transition:transform .25s ease, box-shadow .25s ease; }
+    .cursor-pointer:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(22,24,29,.10) !important; }
+    header.bg-primary { background:rgba(247,246,244,.85) !important; backdrop-filter:blur(16px);
+                        -webkit-backdrop-filter:blur(16px); border-bottom:1px solid rgba(22,24,29,.08) !important;
+                        box-shadow:none !important; }
+    header.bg-primary, header.bg-primary a { color:#16181d !important; }
+    header.bg-primary a.hover\:text-accent:hover { color:#175e54 !important; }
+    footer.bg-primary { background:#f7f6f4 !important; color:#6b7280 !important;
+                        border-top:1px solid rgba(22,24,29,.08); }
+    footer.bg-primary .underline { color:#16181d !important; }
+    input, select, textarea { border-color:rgba(22,24,29,.14) !important; border-radius:10px !important; background:#fff; }
+    .bg-amber-50 { background:#faf7f0 !important; border-left:2px solid #16181d !important; }
+    .bg-blue-50 { background:#f3f6f5 !important; border-left:2px solid #16181d !important; }
+    #page-login > .bg-white { box-shadow:0 24px 64px rgba(22,24,29,.09) !important; border-radius:20px !important; }
   </style>
 </head>
 <body class="bg-light text-gray-800 font-sans">
@@ -74,7 +99,7 @@
         <a href="#" onclick="showPage('colours'); return false;" class="hover:text-accent transition">Colours</a>
         <a href="#" onclick="showPage('invoices'); return false;" class="hover:text-accent transition">Invoices</a>
         <a href="#" onclick="showPage('search'); return false;" class="hover:text-accent transition">Search</a>
-        <button onclick="logout()" class="bg-accent hover:bg-teal-600 px-4 py-1 rounded text-sm">Logout</button>
+        <button onclick="logout()" class="bg-accent hover:opacity-90 px-4 py-1 rounded text-sm">Logout</button>
       </nav>
       <button onclick="toggleMenu()" class="md:hidden text-2xl" aria-label="Menu">☰</button>
     </div>
@@ -112,7 +137,7 @@
             <label class="block text-sm font-medium mb-1">Password</label>
             <input type="password" id="login-password" required minlength="4" maxlength="100" class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent" placeholder="••••••••">
           </div>
-          <button type="submit" class="w-full bg-primary hover:bg-blue-900 text-white py-2 rounded-lg font-medium">Sign In</button>
+          <button type="submit" class="w-full bg-primary hover:opacity-90 text-white py-2 rounded-lg font-medium">Sign In</button>
         </form>
         <p class="text-center text-sm text-gray-500 mt-4">Demo mode — any credentials work. Data stays only in this browser.</p>
       </div>
@@ -658,7 +683,7 @@
     window.libFilter = { brand: 'All', finish: 'All' };
     function renderFilterChips() {
       const mk = (opts, key) => opts.map(v =>
-        `<button type="button" onclick="setFilter('${key}','${v}')" class="rounded-full px-3 py-1 text-xs font-medium border" style="background:${window.libFilter[key]===v ? '#0d9488' : '#ffffff'};color:${window.libFilter[key]===v ? '#ffffff' : '#4b5563'};border-color:${window.libFilter[key]===v ? '#0d9488' : '#d1d5db'};">${v}</button>`).join('');
+        `<button type="button" onclick="setFilter('${key}','${v}')" class="rounded-full px-3 py-1 text-xs font-medium border" style="background:${window.libFilter[key]===v ? '#175e54' : '#ffffff'};color:${window.libFilter[key]===v ? '#ffffff' : '#4b5563'};border-color:${window.libFilter[key]===v ? '#175e54' : '#d1d5db'};">${v}</button>`).join('');
       document.getElementById('filter-brand').innerHTML = mk(['All','Plascon','Dulux'], 'brand');
       document.getElementById('filter-finish').innerHTML = mk(['All','Matt','Satin','Gloss','Eggshell'], 'finish');
     }
